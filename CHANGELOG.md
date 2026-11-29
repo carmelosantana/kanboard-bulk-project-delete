@@ -5,6 +5,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- Use Harbor 2.3.0 theme tokens and typed confirmation styles for bulk project deletion, with standalone CSS fallbacks.
+- Load the bulk delete stylesheet and script only on the project list and confirmation routes.
+
 ## [1.0.1] — 2026-07-03
 
 ### Fixed

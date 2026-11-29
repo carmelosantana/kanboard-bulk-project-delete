@@ -8,11 +8,27 @@ class Plugin extends Base
 {
     public function initialize()
     {
-        $this->hook->on('template:layout:css', ['template' => 'plugins/BulkProjectDelete/Assets/css/bulk-delete.css']);
-        $this->hook->on('template:layout:js',  ['template' => 'plugins/BulkProjectDelete/Assets/js/bulk-delete.js']);
+        $this->on('app.bootstrap', function (): void {
+            if ($this->isBulkDeleteRoute($this->router->getController(), $this->router->getPlugin() ?: null)) {
+                $this->hook->on('template:layout:css', ['template' => 'plugins/BulkProjectDelete/Assets/css/bulk-delete.css']);
+                $this->hook->on('template:layout:js', ['template' => 'plugins/BulkProjectDelete/Assets/js/bulk-delete.js']);
+            }
+        });
+        $this->hook->on('kit:modules', fn (string $controller, ?string $plugin): array =>
+            $this->isBulkDeleteRoute($controller, $plugin) ? ['float'] : []
+        );
         $this->helper->hook->attach('template:project-list:menu:after', 'BulkProjectDelete:listing/toolbar');
         $this->route->addRoute('bulk-project-delete/confirm', 'BulkProjectDelete:BulkDeleteController', 'confirm');
         $this->route->addRoute('bulk-project-delete/remove',  'BulkProjectDelete:BulkDeleteController', 'remove');
+    }
+
+    private function isBulkDeleteRoute(string $controller, ?string $plugin): bool
+    {
+        return match ([$controller, $plugin, strtolower($this->router->getAction())]) {
+            ['ProjectListController', null, 'show'],
+            ['BulkDeleteController', 'BulkProjectDelete', 'confirm'] => true,
+            default => false,
+        };
     }
 
     public function getPluginName()        { return 'BulkProjectDelete'; }

@@ -7,8 +7,8 @@
  * gate (user must type DELETE to arm the submit button).
  *
  * This is a partial fragment injected into the shared modal by the JS layer —
- * it must NOT contain DOCTYPE/html/head/body. The plugin CSS is injected globally
- * via template:layout:css, so the fragment's classes remain styled.
+ * it must NOT contain DOCTYPE/html/head/body. The project list loads the
+ * plugin CSS for this fragment.
  *
  * This form POSTs to the remove() endpoint (task-05) with CSRF protection.
  *
@@ -17,10 +17,6 @@
  *   - #bpd-confirm-input    — typed-confirm input; JS arms/disarms the submit button.
  *   - #bpd-submit-btn       — submit button; starts disabled; armed by JS when input === 'DELETE'.
  *   - data-project-count    — project count for JS/aria messaging.
- *
- * TODO(kbx-tokens): when the ShadcnTheme kbx-* design-token layer ships (plugin #2),
- * replace the self-contained destructive colours on .bpd-btn--destructive with
- * var(--kbx-color-danger), var(--kbx-color-danger-dark), var(--kbx-color-on-danger).
  */
 
 /**
@@ -38,7 +34,7 @@ function bpd_format_bytes($bytes) {
 
 $projectCount = count($rows);
 ?>
-<div class="bpd-confirm-wrap">
+<div class="bpd-confirm-wrap" data-slot="typed-confirm">
 
     <h1 class="bpd-confirm-title"><?= t('Confirm project deletion') ?></h1>
 
@@ -130,9 +126,7 @@ $projectCount = count($rows);
             </span>
         </div>
 
-        <div class="bpd-confirm-actions">
-            <!-- TODO(kbx-tokens): apply kbx- destructive token class alongside bpd-btn--destructive
-                 once plugin #2 exports var(--kbx-color-danger) et al. -->
+        <div class="bpd-confirm-actions form-actions">
             <button
                 id="bpd-submit-btn"
                 type="submit"
