@@ -5,6 +5,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.2.1 — 2026-12-11
+
+- The confirmation label stays on one line and the count reads "1 project".
+- Buttons, the checkbox column and the impact table fit Harbor's sizes; the table scrolls when it is wide.
+
 ## 1.2.0 — 2026-11-30
 
 ### Changed

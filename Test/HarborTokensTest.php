@@ -27,6 +27,8 @@ class HarborTokensTest extends Base
         '--muted-foreground',
         '--primary',
         '--primary-foreground',
+        '--radius-lg',
+        '--radius-md',
         '--radius-sm',
         '--ring',
         '--secondary',

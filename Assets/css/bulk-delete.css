@@ -17,29 +17,39 @@ input#bpd-select-all:focus-visible {
     outline-offset: 2px;
 }
 
-/* ── Toolbar toggle button ───────────────────────────────────────────────── */
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
 .bpd-btn {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
+    gap: 6px;
+    min-height: 2rem;
+    padding: 0 12px;
     border: 1px solid var(--border, #bbb);
-    border-radius: var(--radius-sm, 3px);
-    background: var(--secondary, #fff);
-    color: var(--secondary-foreground, #333);
-    font-size: 0.9em;
+    border-radius: var(--radius-md, 6px);
+    background: var(--card, #fff);
+    color: var(--foreground, #333);
+    font-size: 0.8125rem;
     cursor: pointer;
     white-space: nowrap;
     line-height: 1.4;
 }
 
 .bpd-btn:hover {
-    background: var(--muted, #f5f5f5);
+    background: var(--secondary, #f5f5f5);
+}
+
+/* The toggle reads as one more link of the page toolbar; pressed, it keeps the hover surface. */
+.bpd-btn--toggle {
+    padding: 0 8px;
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+    font-size: 0.875rem;
 }
 
 .bpd-btn--toggle[aria-pressed="true"] {
-    background: var(--highlight, #e8f0fe);
-    border-color: var(--primary, #4a6fa5);
+    background: var(--secondary, #e8f0fe);
     color: var(--foreground, #2c4a80);
 }
 
@@ -48,7 +58,7 @@ input#bpd-select-all:focus-visible {
     background: var(--destructive, #c0392b);
     border-color: var(--destructive, #a93226);
     color: var(--destructive-foreground, #fff);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .bpd-btn--destructive:hover:not(:disabled) {
@@ -59,11 +69,10 @@ input#bpd-select-all:focus-visible {
 
 .bpd-btn--destructive:disabled,
 .bpd-btn--destructive[aria-disabled="true"] {
-    background: var(--muted, #e0aba6);
+    background: var(--secondary, #e0aba6);
     border-color: var(--border, #d4928d);
     color: var(--muted-foreground, #fff);
     cursor: not-allowed;
-    opacity: 0.65;
 }
 
 /* ── Action bar ──────────────────────────────────────────────────────────── */
@@ -71,38 +80,37 @@ input#bpd-select-all:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 8px;
-    background: color-mix(in srgb, var(--warning, #f0c040) 18%, var(--card, #fff8e1));
-    border: 1px solid var(--warning, #f0c040);
-    border-radius: var(--radius-sm, 3px);
-    vertical-align: middle;
 }
 
-/* ── Count badge ─────────────────────────────────────────────────────────── */
+/* ── Count ───────────────────────────────────────────────────────────────── */
 .bpd-count-badge {
-    display: inline-block;
-    padding: 2px 7px;
-    background: var(--primary, #4a6fa5);
-    color: var(--primary-foreground, #fff);
-    border-radius: 10px;
-    font-size: 0.82em;
-    font-weight: 600;
+    color: var(--muted-foreground, #666);
+    font-size: 0.8125rem;
     white-space: nowrap;
 }
 
 /* ── Per-row checkboxes ──────────────────────────────────────────────────── */
-.table-list-row input.bpd-cb {
-    margin-right: 8px;
+/* The script puts the checkbox first in the row. It sits in a gutter of its own,
+ * so the title, details and icons keep core's layout (the details float).
+ * :root outranks the theme's own row padding and checkbox rules. */
+:root .table-list-row:has(> input.bpd-cb) {
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+:root .table-list-row input.bpd-cb {
+    position: absolute;
+    top: 0.6875rem;
+    left: 0.75rem;
+    margin: 0;
     cursor: pointer;
-    flex-shrink: 0;
     width: 16px;
     height: 16px;
-    vertical-align: middle;
     accent-color: var(--primary, #4a6fa5);
 }
 
 .table-list-row-header input#bpd-select-all {
-    margin-right: 8px;
+    margin: 0 10px 0 0;
     cursor: pointer;
     width: 16px;
     height: 16px;
@@ -145,7 +153,7 @@ input#bpd-select-all:focus-visible {
     background: var(--card, #fff);
     color: var(--card-foreground, #333);
     border: 1px solid var(--border, #ccc);
-    border-radius: var(--radius-sm, 4px);
+    border-radius: var(--radius-lg, 10px);
     box-shadow: var(--shadow-lg, 0 8px 32px #00000073);
     width: min(680px, 95vw);
     max-height: 90vh;
@@ -170,7 +178,7 @@ input#bpd-select-all:focus-visible {
 
 .bpd-modal__close:hover {
     color: var(--foreground, #333);
-    background: var(--muted, #f0f0f0);
+    background: var(--secondary, #f0f0f0);
 }
 
 /* ── Confirm modal layout (task-06) ──────────────────────────────────────── */
@@ -194,15 +202,15 @@ input#bpd-select-all:focus-visible {
     gap: 4px;
     margin: 12px 0 16px;
     padding: 12px 16px;
-    border: 2px solid var(--destructive, #a93226);
-    border-radius: var(--radius-sm, 4px);
+    border: 1px solid var(--destructive, #a93226);
+    border-radius: var(--radius-md, 6px);
     background: var(--alert-background-color-error, #fdf3f2);
     color: var(--alert-color-error, #7b2020);
 }
 
 .bpd-warning-headline {
     font-size: 1em;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
 }
 
@@ -212,9 +220,14 @@ input#bpd-select-all:focus-visible {
 }
 
 /* ── Impact table ────────────────────────────────────────────────────────── */
+.bpd-impact-wrap {
+    overflow-x: auto;
+    margin-bottom: 16px;
+}
+
 .bpd-impact-table {
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 0;
 }
 
 .bpd-col-num {
@@ -235,8 +248,8 @@ input#bpd-select-all:focus-visible {
 }
 
 .bpd-typed-confirm__label {
-    font-weight: 600;
-    font-size: 0.95em;
+    font-weight: 500;
+    font-size: 0.875rem;
 }
 
 .bpd-typed-confirm__label strong {
@@ -248,9 +261,10 @@ input#bpd-select-all:focus-visible {
 .bpd-typed-confirm__input {
     width: 200px;
     max-width: 100%;
+    min-height: 2rem;
     padding: 6px 8px;
     border: 1px solid var(--input, #bbb);
-    border-radius: var(--radius-sm, 3px);
+    border-radius: var(--radius-md, 6px);
     background: var(--input-surface, #fff);
     color: var(--foreground, #333);
     font-size: 1em;
