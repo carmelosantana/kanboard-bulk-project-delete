@@ -106,6 +106,8 @@ KB.component('bpd-bulk-select', function (containerElement, options) {
 
         if (badge)     { badge.textContent    = n + ' selected'; }
         if (countLbl)  { countLbl.textContent = n; }
+        var noun = document.getElementById('bpd-count-noun');
+        if (noun) { noun.textContent = noun.getAttribute(n === 1 ? 'data-one' : 'data-many'); }
         if (deleteBtn) {
             deleteBtn.disabled = (n === 0);
             deleteBtn.setAttribute('aria-disabled', String(n === 0));

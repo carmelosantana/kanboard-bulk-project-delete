@@ -53,6 +53,7 @@ $projectCount = count($rows);
         </span>
     </div>
 
+    <div class="bpd-impact-wrap">
     <table class="bpd-impact-table table table-striped">
         <thead>
             <tr>
@@ -87,6 +88,7 @@ $projectCount = count($rows);
             </tr>
         </tfoot>
     </table>
+    </div>
 
     <form
         id="bpd-confirm-form"
@@ -107,7 +109,8 @@ $projectCount = count($rows);
              JS in bulk-delete.js wires the input → arm/disarm logic. -->
         <div class="bpd-typed-confirm">
             <label for="bpd-confirm-input" class="bpd-typed-confirm__label">
-                <?= t('Type') ?> <strong>DELETE</strong> <?= t('to confirm deletion:') ?>
+                <?php // One element: Harbor lays the kit's typed-confirm label out as a grid, which would split bare text. ?>
+                <span><?= t('Type') ?> <strong>DELETE</strong> <?= t('to confirm deletion:') ?></span>
             </label>
             <input
                 id="bpd-confirm-input"

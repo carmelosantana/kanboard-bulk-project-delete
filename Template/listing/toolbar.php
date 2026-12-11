@@ -15,7 +15,7 @@ if (! $this->user->isAdmin()) {
         type="button"
         class="bpd-btn bpd-btn--toggle"
         aria-pressed="false"
-    ><?= t('Select projects') ?></button>
+    ><i class="fa fa-check-square-o fa-fw" aria-hidden="true"></i><?= t('Select projects') ?></button>
 </li>
 <li class="bpd-toolbar-item">
     <div id="bpd-action-bar" class="bpd-action-bar bpd-hidden" role="region" aria-label="<?= t('Bulk delete') ?>">
@@ -26,7 +26,7 @@ if (! $this->user->isAdmin()) {
             class="bpd-btn bpd-btn--destructive"
             disabled
             aria-disabled="true"
-        ><?= t('Delete') ?> <span id="bpd-count-label">0</span> <?= t('projects') ?></button>
+        ><i class="fa fa-trash-o fa-fw" aria-hidden="true"></i><span><?= t('Delete') ?> <span id="bpd-count-label">0</span> <span id="bpd-count-noun" data-one="<?= t('project') ?>" data-many="<?= t('projects') ?>"><?= t('projects') ?></span></span></button>
     </div>
 </li>
 
