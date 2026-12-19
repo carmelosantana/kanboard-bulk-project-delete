@@ -3,6 +3,7 @@
 namespace Kanboard\Plugin\BulkProjectDelete;
 
 use Kanboard\Core\Plugin\Base;
+use Kanboard\Plugin\BulkProjectDelete\Model\McpPreview;
 
 class Plugin extends Base
 {
@@ -31,10 +32,16 @@ class Plugin extends Base
         };
     }
 
+    /** Called by McpServer 0.7.0 and later for the tool in mcp-tools.json. */
+    public function getMcpHandlers(): array
+    {
+        return ['previewImpact' => (new McpPreview($this->container))->previewImpact(...)];
+    }
+
     public function getPluginName()        { return 'BulkProjectDelete'; }
     public function getPluginDescription() { return t('Bulk-delete multiple projects in one action.'); }
     public function getPluginAuthor()      { return 'Carmelo Santana'; }
-    public function getPluginVersion()     { return '1.2.1'; }
+    public function getPluginVersion()     { return '1.3.0'; }
     public function getPluginHomepage()    { return 'https://github.com/carmelosantana/kanboard-bulk-project-delete'; }
     public function getCompatibleVersion() { return '>=1.2.47'; }
 }

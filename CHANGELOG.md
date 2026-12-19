@@ -5,6 +5,17 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.3.0 — Unreleased
+
+### Added
+
+- An MCP tool for agents, with McpServer 0.7.0 or later: `bulkdelete_preview` counts what deleting up to 50 projects would destroy and returns a link. Deletion stays in the browser, behind the typed word.
+- The confirmation opens as a page of its own, so that link works. It deletes nothing until an administrator types `DELETE`.
+
+### Changed
+
+- The counts use grouped queries. A project with a very large number of tasks no longer sends every task id to the database.
+
 ## 1.2.1 — 2026-12-11
 
 - The confirmation label stays on one line and the count reads "1 project".

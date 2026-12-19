@@ -6,9 +6,9 @@
  * plus a totals row, a prominent irreversibility warning, and a typed confirmation
  * gate (user must type DELETE to arm the submit button).
  *
- * This is a partial fragment injected into the shared modal by the JS layer —
- * it must NOT contain DOCTYPE/html/head/body. The project list loads the
- * plugin CSS for this fragment.
+ * The JS layer injects this fragment into the modal on the project list, so it must NOT
+ * contain DOCTYPE/html/head/body. Opened as a link it is the body of a full page
+ * ($full_page), where the component at the end wires the gate.
  *
  * This form POSTs to the remove() endpoint (task-05) with CSRF protection.
  *
@@ -25,12 +25,12 @@
  * @param int $bytes
  * @return string
  */
-function bpd_format_bytes($bytes) {
+$formatBytes = static function ($bytes) {
     if ($bytes <= 0) { return '0 B'; }
     $units = ['B', 'KB', 'MB', 'GB'];
     $exp   = min((int) floor(log($bytes, 1024)), count($units) - 1);
     return round($bytes / pow(1024, $exp), 1) . ' ' . $units[$exp];
-}
+};
 
 $projectCount = count($rows);
 ?>
@@ -73,7 +73,7 @@ $projectCount = count($rows);
                 <td class="bpd-col-num"><?= $row['subtasks'] ?></td>
                 <td class="bpd-col-num"><?= $row['comments'] ?></td>
                 <td class="bpd-col-num"><?= $row['files'] ?></td>
-                <td class="bpd-col-num"><?= bpd_format_bytes($row['bytes']) ?></td>
+                <td class="bpd-col-num"><?= $formatBytes($row['bytes']) ?></td>
             </tr>
             <?php endforeach ?>
         </tbody>
@@ -84,7 +84,7 @@ $projectCount = count($rows);
                 <th class="bpd-col-num"><?= $totals['subtasks'] ?></th>
                 <th class="bpd-col-num"><?= $totals['comments'] ?></th>
                 <th class="bpd-col-num"><?= $totals['files'] ?></th>
-                <th class="bpd-col-num"><?= bpd_format_bytes($totals['bytes']) ?></th>
+                <th class="bpd-col-num"><?= $formatBytes($totals['bytes']) ?></th>
             </tr>
         </tfoot>
     </table>
@@ -146,6 +146,10 @@ $projectCount = count($rows);
             ><?= t('Cancel') ?></a>
         </div>
     </form>
+
+    <?php if (! empty($full_page)): ?>
+        <?= $this->app->component('bpd-bulk-select') ?>
+    <?php endif ?>
 
     <?php endif ?>
 

@@ -21,12 +21,13 @@ KB.component('bpd-bulk-select', function (containerElement, options) {
     // #bpd-toggle is injected by toolbar.php exclusively on the project list page.
     // Other list pages (task list, user list, etc.) also have .table-list, so we
     // key off this button instead — it is a reliable project-list-only signal.
+    // Without it, this is the confirmation opened as a page: only the gate needs wiring.
     var TABLE_LIST_SELECTOR  = '.table-list';
     var ROW_SELECTOR         = '.table-list-row';
     var CB_CLASS             = 'bpd-cb';
     var SELECT_ALL_ID        = 'bpd-select-all';
 
-    if (!document.getElementById('bpd-toggle')) { this.render = function () {}; return; }
+    if (!document.getElementById('bpd-toggle')) { this.render = bindConfirmGate; return; }
 
     var tableList = document.querySelector(TABLE_LIST_SELECTOR);
 
@@ -343,7 +344,8 @@ KB.component('bpd-bulk-select', function (containerElement, options) {
     // all already in the form markup).
     //
     // bindConfirmGate() is called from openModal() after the confirm partial HTML
-    // is injected into #bpd-modal-content via innerHTML.
+    // is injected into #bpd-modal-content via innerHTML, and on render when the
+    // confirmation is a page of its own.
 
     function bindConfirmGate() {
         var confirmInput = document.getElementById('bpd-confirm-input');
