@@ -80,6 +80,22 @@ Every destructive POST is CSRF-protected via Kanboard's standard form token
 
 ---
 
+## MCP tools
+
+With [McpServer](https://github.com/carmelosantana/kanboard-mcp-server) 0.7.0 or
+later, application administrators can use this tool on `/mcp/admin`. The plugin
+works the same without McpServer.
+
+| Tool | Action | What it does |
+|---|---|---|
+| `bulkdelete_preview` | `impact` | Counts the tasks, subtasks, comments and files that deleting 1 to 50 projects would destroy. Deletes nothing. Read-only tokens may call it. |
+
+The result has a `confirm_url`. An administrator opens it, checks the list and
+types `DELETE`. No tool deletes projects in bulk. The link is relative unless
+**Settings → Application settings → Application URL** is set.
+
+---
+
 ## What gets deleted
 
 > **Deletion is permanent and irreversible. There is no undo.**

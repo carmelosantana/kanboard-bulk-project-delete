@@ -1,0 +1,21 @@
+{
+    "plugin": "BulkProjectDelete",
+    "version": "1.3.0",
+    "tools": [
+        {
+            "name": "bulkdelete_preview",
+            "title": "Bulk project delete preview",
+            "description": "Count the tasks, subtasks, comments and files that deleting Kanboard projects would destroy. Deletes nothing. Returns the impact per project, the totals and a link to the Bulk Project Delete page. No tool deletes projects in bulk: a person opens the link, checks the list and types DELETE. Only application administrators may call it.",
+            "profiles": ["admin"],
+            "annotations": {"readOnlyHint": true},
+            "readTokens": true,
+            "argumentSchemas": {
+                "project_ids": {"type": "array", "items": {"type": "integer"}, "maxItems": 50, "description": "1 to 50 project IDs."}
+            },
+            "actions": [
+                {"name": "impact", "handler": "previewImpact", "params": {"required": ["project_ids"], "optional": []}, "errors": []}
+            ]
+        }
+    ],
+    "errors": {}
+}
